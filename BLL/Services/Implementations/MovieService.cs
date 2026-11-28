@@ -48,12 +48,12 @@ internal sealed class MovieService(
         return movie is null ? null : mapper.Map<MovieUpdateModel>(movie);
     }
 
-    public async Task<ServiceResult> CreateAsync(MovieCreateModel model, CancellationToken cancellationToken = default)
+    public async Task<ServiceResult<Guid>> CreateAsync(MovieCreateModel model, CancellationToken cancellationToken = default)
     {
         var actorIds = model.ActorIds.Distinct().ToList();
         if (!await actorRepository.AllExistAsync(actorIds, cancellationToken))
         {
-            return ServiceResult.Invalid(MissingActorsError);
+            return ServiceResult<Guid>.Invalid(MissingActorsError);
         }
 
         var movie = auditStamper.StampCreated(mapper.Map<Movie>(model));
@@ -64,7 +64,7 @@ internal sealed class MovieService(
 
         await movieRepository.AddAsync(movie, cancellationToken);
         await movieRepository.SaveChangesAsync(cancellationToken);
-        return ServiceResult.Success();
+        return ServiceResult<Guid>.Success(movie.Id);
     }
 
     public async Task<ServiceResult> UpdateAsync(MovieUpdateModel model, CancellationToken cancellationToken = default)

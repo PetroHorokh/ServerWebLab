@@ -16,7 +16,7 @@ public interface IMovieService
 
     Task<MovieUpdateModel?> GetForUpdateAsync(Guid id, CancellationToken cancellationToken = default);
 
-    Task<ServiceResult> CreateAsync(MovieCreateModel model, CancellationToken cancellationToken = default);
+    Task<ServiceResult<Guid>> CreateAsync(MovieCreateModel model, CancellationToken cancellationToken = default);
 
     Task<ServiceResult> UpdateAsync(MovieUpdateModel model, CancellationToken cancellationToken = default);
 

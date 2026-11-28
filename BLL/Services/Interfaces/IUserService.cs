@@ -12,7 +12,7 @@ public interface IUserService
 
     Task<UserUpdateModel?> GetForUpdateAsync(Guid id, CancellationToken cancellationToken = default);
 
-    Task<ServiceResult> CreateAsync(UserCreateModel model, CancellationToken cancellationToken = default);
+    Task<ServiceResult<Guid>> CreateAsync(UserCreateModel model, CancellationToken cancellationToken = default);
 
     Task<ServiceResult> UpdateAsync(UserUpdateModel model, CancellationToken cancellationToken = default);
 

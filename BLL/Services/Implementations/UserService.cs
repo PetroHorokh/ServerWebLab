@@ -61,7 +61,7 @@ internal sealed class UserService(
         return model;
     }
 
-    public async Task<ServiceResult> CreateAsync(UserCreateModel model, CancellationToken cancellationToken = default)
+    public async Task<ServiceResult<Guid>> CreateAsync(UserCreateModel model, CancellationToken cancellationToken = default)
     {
         var email = model.Email.Trim();
         var user = new ApplicationUser
@@ -76,17 +76,17 @@ internal sealed class UserService(
         var created = await userManager.CreateAsync(user, model.Password);
         if (!created.Succeeded)
         {
-            return ServiceResult.Invalid(string.Join(" ", created.ErrorMessages()));
+            return ServiceResult<Guid>.Invalid(string.Join(" ", created.ErrorMessages()));
         }
 
         var roleAdded = await userManager.AddToRoleAsync(user, model.Role);
         if (!roleAdded.Succeeded)
         {
             await userManager.DeleteAsync(user);
-            return ServiceResult.Invalid(string.Join(" ", roleAdded.ErrorMessages()));
+            return ServiceResult<Guid>.Invalid(string.Join(" ", roleAdded.ErrorMessages()));
         }
 
-        return ServiceResult.Success();
+        return ServiceResult<Guid>.Success(user.Id);
     }
 
     public async Task<ServiceResult> UpdateAsync(UserUpdateModel model, CancellationToken cancellationToken = default)
