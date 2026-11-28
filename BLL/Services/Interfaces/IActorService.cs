@@ -14,7 +14,7 @@ public interface IActorService
 
     Task<ActorUpdateModel?> GetForUpdateAsync(Guid id, CancellationToken cancellationToken = default);
 
-    Task<ServiceResult> CreateAsync(ActorCreateModel model, CancellationToken cancellationToken = default);
+    Task<ServiceResult<Guid>> CreateAsync(ActorCreateModel model, CancellationToken cancellationToken = default);
 
     Task<ServiceResult> UpdateAsync(ActorUpdateModel model, CancellationToken cancellationToken = default);
 
